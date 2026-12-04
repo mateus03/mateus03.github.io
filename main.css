@@ -189,6 +189,13 @@ footer {
     border: none;
 }
 
+.project-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+}
+
 
 /* #social-fb, #social-git, #social-you, #social-rg, #social-gs{
   color: #0050ca;
