@@ -1,121 +1,442 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<title> André Mateus</title>
-<meta http-equiv='cache-control' content='no-cache'> 
-<meta http-equiv='expires' content='0'> 
-<meta http-equiv='pragma' content='no-cache'>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" type="text/css" href="main.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>André Mateus — Students</title>
+  <meta name="description" content="Students supervised by André Mateus — PhD, MSc, and interns at Ericsson Research and KTH.">
+  <meta name="author" content="André Gonçalves Mateus">
 
+  <meta property="og:title" content="André Mateus — Students">
+  <meta property="og:description" content="Supervised students: PhD, MSc, and interns.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mateus03.github.io/students.html">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/academicons.min.css">
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-surface: #f8fafc;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-primary: #0082f0;
+      --color-primary-hover: #0066c0;
+      --color-accent: #ff3232;
+      --color-border: #e2e8f0;
+      --color-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+      --color-bg-dark: #0b1021;
+      --color-surface-dark: #111827;
+      --color-text-dark: #f1f5f9;
+      --color-text-muted-dark: #94a3b8;
+      --color-border-dark: #334155;
+
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+      --radius: 12px;
+
+      --fs-xs: 0.875rem;
+      --fs-sm: 1rem;
+      --fs-md: 1.125rem;
+      --fs-lg: 1.5rem;
+      --fs-xl: 2rem;
+      --fs-display: 2.75rem;
+
+      --transition: 0.2s ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --color-bg: var(--color-bg-dark);
+        --color-surface: var(--color-surface-dark);
+        --color-text: var(--color-text-dark);
+        --color-text-muted: var(--color-text-muted-dark);
+        --color-border: var(--color-border-dark);
+      }
+    }
+
+    [data-theme="light"] {
+      --color-bg: #ffffff;
+      --color-surface: #f8fafc;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    a.skip-link {
+      position: absolute;
+      top: -100%;
+      left: 0.5rem;
+      background: var(--color-primary);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      z-index: 10000;
+      transition: top var(--transition);
+    }
+    a.skip-link:focus { top: 0.5rem; }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all var(--transition);
+      margin-left: auto;
+    }
+    .theme-toggle:hover {
+      background: var(--color-surface);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .theme-toggle .icon-sun, .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: inline-block; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    [data-theme="dark"] .site-header { background: rgba(11, 16, 33, 0.85); }
+    [data-theme="light"] .site-header { background: rgba(255, 255, 255, 0.85); }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand:hover { color: var(--color-primary-hover); }
+
+    .nav-list { display: none; list-style: none; gap: 1.5rem; align-items: center; }
+    @media (min-width: 768px) { .nav-list { display: flex; } }
+    .nav-list a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .nav-list a:hover,
+    .nav-list a.active { border-bottom-color: var(--color-primary); }
+    .nav-list a.active { color: var(--color-primary); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .menu-btn { display: block; background: none; border: none; cursor: pointer; padding: 0.4rem; }
+    @media (min-width: 768px) { .menu-btn { display: none; } }
+    .hamburger { width: 24px; height: 2px; background: var(--color-text); position: relative; transition: background var(--transition); }
+    .hamburger::before, .hamburger::after {
+      content: ''; position: absolute; left: 0; width: 100%; height: 2px; background: var(--color-text);
+      transition: transform var(--transition);
+    }
+    .hamburger::before { top: -7px; }
+    .hamburger::after { top: 7px; }
+
+    .mobile-menu {
+      position: fixed; inset: 0; background: var(--color-surface); z-index: 100;
+      transform: translateX(100%); transition: transform 0.3s ease; padding: 4rem 1.5rem 2rem; overflow-y: auto;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu li { margin: 1rem 0; }
+    .mobile-menu a { font-size: var(--fs-lg); color: var(--color-text); text-decoration: none; }
+
+    .container { max-width: 850px; margin: 0 auto; padding: 1.5rem; }
+
+    .page-header {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);
+    }
+    .page-header h1 { font-size: var(--fs-display); color: var(--color-text); }
+    .page-header .subtitle { color: var(--color-text-muted); font-size: var(--fs-sm); }
+
+    h2.section-title {
+      font-size: var(--fs-xl); margin: 2.5rem 0 1.5rem; color: var(--color-text);
+      border-bottom: 2px solid var(--color-border); padding-bottom: 0.5rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--color-shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+    .card h3 { margin-bottom: 0.5rem; font-size: var(--fs-md); color: var(--color-text); }
+    .card p { font-size: var(--fs-sm); color: var(--color-text-muted); margin-bottom: 1rem; }
+    .card .meta {
+      font-size: var(--fs-xs);
+      color: var(--color-text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.15em 0.5em; border-radius: 4px; background: rgba(0, 130, 240, 0.1);
+      color: var(--color-primary); margin-right: 0.4rem; margin-bottom: 0.4rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--color-border); padding: 2rem 0; text-align: center;
+      color: var(--color-text-muted); font-size: var(--fs-xs); margin-top: 3rem;
+    }
+    footer a { color: var(--color-primary); text-decoration: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
 <body>
-  <header class="header">
-    <div class="projs">
-    <input class="menu-btn" type="checkbox" id="menu-btn" />
-    <label class="menu-icon" for="menu-btn"><span class="navicon"></span></label>
-    <ul class="menu">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="publications.html">Publications</a></li>
-      <li><a href="students.html" class="active">Students</a></li>
-      <li><a href="cv.html">CV</a></li>
-    </ul>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="example-modern.html" class="brand"><i class="fa fa-graduation-cap"></i> André Mateus</a>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <a href="example-modern.html">Home</a>
+        <a href="example-publications.html">Publications</a>
+        <a href="example-students.html" class="active">Students</a>
+        <a href="example-cv.html">CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+          <span class="icon-sun"><i class="fa fa-sun-o"></i></span>
+          <span class="icon-moon"><i class="fa fa-moon-o"></i></span>
+        </button>
+        <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" id="menu-btn">
+          <span class="hamburger"></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="pubs">
-    <div class="pulldown">
-      <h1>Ph D.</h1>
-      <ul>
-        <div class="publication-card">
-        <li> <a href="https://www.kth.se/profile/jmdap">José Miguel Pedro</a>, KTH - Sweden 
-          (co-supervision with <a href="http://www.josearaujo.org/">José Araújo</a> and
-          <a href="https://www.kth.se/profile/patric">Patric Jensfelt</a>)
-          <br>Title: "CVC-SLAM: Cooperative Video Coding for Localization & Mapping in
-          5G-enabled mobile devices";</br>
-        </li>
-        </div>
-        <div class="publication-card">
-        <li><a href="https://www.kth.se/profile/paulacc">Paula Carbó Cubero</a>, KTH - Sweden 
-          (co-supervision with <a href="http://www.josearaujo.org/">José Araújo</a> and
-          <a href="https://www.kth.se/profile/patric">Patric Jensfelt</a>)
-          <br>Title: "Heterogeneous localization and mapping for collaborative 5G-enabled mobile devices";</br>
-        </li>
-        </div>
-      </ul>
-    <h1>M Sc.</h1>
+  <nav class="mobile-menu" id="mobile-menu" role="navigation">
     <ul>
-      <div class="publication-card">
-      <li>Francisco Miranda, KTH - Sweden (co-supervision with <a href="https://scholar.google.com/citations?user=VFduVf4AAAAJ&hl=en">Kunal Chelani</a>)
-        <br>Title: "Improving 3D Edge Mapping";</br>
-      </li>
-      </div>
-      <div class="publication-card">
-      <li>Olof Mattsson, KTH - Sweden (co-supervision with <a href="https://mapir.isa.uma.es/mapirwebsite/?p=2022">Alberto Jaenal Gálvez</a>,  <a href="https://www.kth.se/profile/paulacc">Paula Carbó Cubero</a> and
-        <a href="https://www.kth.se/profile/patric">Patric Jensfelt</a>)
-        <br>Title: "Graph Neural Networks for Visual Place Recognition";</br>
-      </li>
-      </div>  
-      <div class="publication-card">
-      <li>Herman Bleneros, KTH - Sweden (co-supervision with <a href="https://www.kth.se/profile/paulacc">Paula Carbó Cubero</a> and
-        <a href="https://www.kth.se/profile/patric">Patric Jensfelt</a>)
-        <br>Title: “Adaptive Image Resolution for Visual SLAM on Resource-constrained Devices";</br>
-      </li>  
-      </div>
-      <div class="publication-card">
-      <li>Guangzhi Wang, KTH - Sweden (co-supervision with <a href="http://www.josearaujo.org/">José Araújo</a> and
-        <a href="https://www.kth.se/profile/patric">Patric Jensfelt</a>)
-        <br>Title: "SLAM enhancements to compensate for image compression";</br>
-      </li>
-      </div>
-      <div class="publication-card">
-      <li>Viktor Jonsson, KTH - Sweden (co-supervision with <a href="https://people.kth.se/~fdsb/">Fernando dos Santos Barbosa</a> and <a href="https://www.kth.se/profile/dduberg">Daniel Duberg</a>) 
-        <br>Title: "Collaborative Exploration with Intermittent Communication";</br></li>
-      </div>
-      <div class="publication-card">
-      <li> Soraia Mendes Ferreira, IST - Portugal (co-supervision with <a href="https://pmiraldo.github.io/">Pedro Miraldo</a> and <a href="https://wp.isr.tecnico.ulisboa.pt/rventura/">Rodrigo Ventura</a> )
-          <br>Title: “Mobile Arm Visual Servoing for Object Manipulation”;</br> </li>    
-        </div>
+      <li><a href="example-modern.html">Home</a></li>
+      <li><a href="example-publications.html">Publications</a></li>
+      <li><a href="example-students.html">Students</a></li>
+      <li><a href="example-cv.html">CV</a></li>
     </ul>
-    <hr>
-    <h1>Interns</h1>
-    <ul>
-      <div class="publication-card">  
-      <li><a href="https://scholar.google.com/citations?hl=pt-PT&user=-vJPE04AAAAJ&view_op=list_works&sortby=pubdate">David Nordström</a>, Chalmers University of Technology - Sweden (co-supervision with <a href="https://scholar.google.com/citations?user=VFduVf4AAAAJ&hl=en">Kunal Chelani</a>);</li>
+  </nav>
+
+  <main id="main" class="container">
+    <div class="page-header">
+      <div>
+        <h1>Supervised Students</h1>
+        <div class="subtitle">PhD, MSc, and interns</div>
       </div>
-      <div class="publication-card">  
-      <li><a href="https://johanedstedt.com/">Johan Edstedt</a>, LiU - Sweden (co-supervision with <a href="https://mapir.isa.uma.es/mapirwebsite/?p=2022">Alberto Jaenal Gálvez</a>) </li>
-      </div>
-      <div class="publication-card">
-        <li><a href="https://mapir.isa.uma.es/mapirwebsite/?p=1718">Mercedes García Salguero</a>, Universidad de Málaga - Spain (co-supervision with <a href="https://www.linkedin.com/in/volodyagrancharov/">Volodya Grancharov</a>);</li>
-      </div>
-      <div class="publication-card">
-        <li>Herman Bleneros, KTH - Sweden (co-supervision with <a href="https://www.kth.se/profile/paulacc">Paula Carbó Cubero</a>);</li>
-        </div>
-        <div class="publication-card">
-        <li>Kishore Kumar, KTH - Sweden (co-supervision with <a href="https://www.kth.se/profile/rosun">Roberto Castro Sudin</a>);</li>
-        </div>
-        <div class="publication-card">
-        <li>Viktor Jonsson, KTH - Sweden (co-supervision with <a href="https://people.kth.se/~fdsb/">Fernando dos Santos Barbosa</a>)</li>
-        </div>
-    </ul>
-    
     </div>
-  </div>
-  
-  <footer style="background-color: #333; color: #fff; padding: 20px 0; text-align: center;">
-    <div class="footer-content">
-        <p>© 2025 André Mateus</p>
-        <p>Last Update: December 4th, 2026</p>
-        <div class="footer-links">
-            <a href="mailto:andre.mateus@ericsson.com">Email</a> |
-            <a href="https://www.linkedin.com/in/andr%C3%A9-mateus-aab91461/">LinkedIn</a> |
-            <a href="https://github.com/mateus03">GitHub</a>
-        </div>
-    </div>
+
+    <section>
+      <h2 class="section-title">PhD Students</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>José Miguel Pedro</h3>
+          <p class="meta">Co-supervision with José Araújo and Patric Jensfelt</p>
+          <p>Title: "CVC-SLAM: Cooperative Video Coding for Localization & Mapping in 5G-enabled mobile devices"</p>
+          <a href="https://www.kth.se/profile/jmdap" target="_blank" rel="noopener" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-user"></i> KTH profile</a>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Paula Carbó Cubero</h3>
+          <p class="meta">Co-supervision with José Araújo and Patric Jensfelt</p>
+          <p>Title: "Heterogeneous localization and mapping for collaborative 5G-enabled mobile devices"</p>
+          <a href="https://www.kth.se/profile/paulacc" target="_blank" rel="noopener" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-user"></i> KTH profile</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">MSc Students</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Francisco Miranda</h3>
+          <p class="meta">Co-supervision with Kunal Chelani</p>
+          <p>Title: "Improving 3D Edge Mapping"</p>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Olof Mattsson</h3>
+          <p class="meta">Co-supervision with Alberto Jaenal Gálvez, Paula Carbó Cubero, and Patric Jensfelt</p>
+          <p>Title: "Graph Neural Networks for Visual Place Recognition"</p>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Herman Bleneros</h3>
+          <p class="meta">Co-supervision with Paula Carbó Cubero and Patric Jensfelt</p>
+          <p>Title: "Adaptive Image Resolution for Visual SLAM on Resource-constrained Devices"</p>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Guangzhi Wang</h3>
+          <p class="meta">Co-supervision with José Araújo and Patric Jensfelt</p>
+          <p>Title: "SLAM enhancements to compensate for image compression"</p>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Viktor Jonsson</h3>
+          <p class="meta">Co-supervision with Fernando dos Santos Barbosa and Daniel Duberg</p>
+          <p>Title: "Collaborative Exploration with Intermittent Communication"</p>
+        </article>
+        <article class="card">
+          <span class="badge">IST · Portugal</span>
+          <h3>Soraia Mendes Ferreira</h3>
+          <p class="meta">Co-supervision with Pedro Miraldo and Rodrigo Ventura</p>
+          <p>Title: "Mobile Arm Visual Servoing for Object Manipulation"</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Interns</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge">Chalmers · Sweden</span>
+          <h3>David Nordström</h3>
+          <p class="meta">Co-supervision with Kunal Chelani</p>
+          <p>Latest intern</p>
+          <a href="https://scholar.google.com/citations?hl=pt-PT&user=-vJPE04AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener" style="color:var(--color-primary); text-decoration:none;"><i class="ai ai-google-scholar-square ai-2x"></i> Google Scholar</a>
+        </article>
+        <article class="card">
+          <span class="badge">LiU · Sweden</span>
+          <h3>Johan Edstedt</h3>
+          <p class="meta">Co-supervision with Alberto Jaenal Gálvez</p>
+          <a href="https://johanedstedt.com/" target="_blank" rel="noopener" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-external-link"></i> Personal site</a>
+        </article>
+        <article class="card">
+          <span class="badge">Universidad de Málaga · Spain</span>
+          <h3>Mercedes García Salguero</h3>
+          <p class="meta">Co-supervision with Volodya Grancharov</p>
+          <a href="https://mapir.isa.uma.es/mapirwebsite/?p=1718" target="_blank" rel="noopener" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-external-link"></i> MAPIR page</a>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Herman Bleneros</h3>
+          <p class="meta">Co-supervision with Paula Carbó Cubero</p>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Kishore Kumar</h3>
+          <p class="meta">Co-supervision with Roberto Castro Sudin</p>
+        </article>
+        <article class="card">
+          <span class="badge">KTH · Sweden</span>
+          <h3>Viktor Jonsson</h3>
+          <p class="meta">Co-supervision with Fernando dos Santos Barbosa</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© <span id="year"></span> André Mateus · <a href="example-publications.html">Publications</a> · <a href="example-cv.html">CV</a> · <a href="example-modern.html">Home</a></p>
   </footer>
 
+  <script>
+    const themeBtn = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      } else if (theme === 'light') {
+        html.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.removeAttribute('data-theme');
+        localStorage.removeItem('theme');
+      }
+    }
+
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      if (current === 'dark') {
+        setTheme('light');
+      } else {
+        setTheme('dark');
+      }
+    });
+
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
