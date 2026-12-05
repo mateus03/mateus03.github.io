@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>André Mateus — Researcher in 3D Computer Vision & SLAM</title>
+  <meta name="description" content="Senior Researcher at Ericsson Research specializing in 3D computer vision, visual localization, and SLAM.">
+  <meta name="author" content="André Gonçalves Mateus">
+
+  <meta property="og:title" content="André Mateus — Researcher in 3D Computer Vision & SLAM">
+  <meta property="og:description" content="Senior Researcher at Ericsson Research specializing in 3D computer vision, visual localization, and SLAM.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mateus03.github.io/">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/academicons.min.css">
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    :root {
+      /* Light mode (default) */
+      --color-bg: #ffffff;
+      --color-surface: #f8fafc;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-primary: #0082f0;
+      --color-primary-hover: #0066c0;
+      --color-accent: #ff3232;
+      --color-border: #e2e8f0;
+      --color-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+      /* Dark mode overrides */
+      --color-bg-dark: #0b1021;
+      --color-surface-dark: #111827;
+      --color-text-dark: #f1f5f9;
+      --color-text-muted-dark: #94a3b8;
+      --color-border-dark: #334155;
+
+      /* Spacing & radius */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+      --radius: 12px;
+
+      /* Typography scale */
+      --fs-xs: 0.875rem;
+      --fs-sm: 1rem;
+      --fs-md: 1.125rem;
+      --fs-lg: 1.5rem;
+      --fs-xl: 2rem;
+      --fs-display: 2.75rem;
+
+      /* Transitions */
+      --transition: 0.2s ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --color-bg: var(--color-bg-dark);
+        --color-surface: var(--color-surface-dark);
+        --color-text: var(--color-text-dark);
+        --color-text-muted: var(--color-text-muted-dark);
+        --color-border: var(--color-border-dark);
+      }
+    }
+
+    [data-theme="light"] {
+      --color-bg: #ffffff;
+      --color-surface: #f8fafc;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    /* Skip link for accessibility */
+    a.skip-link {
+      position: absolute;
+      top: -100%;
+      left: 0.5rem;
+      background: var(--color-primary);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      z-index: 10000;
+      transition: top var(--transition);
+    }
+    a.skip-link:focus { top: 0.5rem; }
+
+    /* ---- Theme toggle ---- */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all var(--transition);
+      margin-left: auto;
+    }
+    .theme-toggle:hover {
+      background: var(--color-surface);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+    .theme-toggle .icon-sun, .theme-toggle .icon-moon {
+      display: none;
+    }
+    [data-theme="dark"] .theme-toggle .icon-sun,
+    [data-theme="light"] .theme-toggle .icon-moon,
+    body:not([data-theme]) [data-theme="dark"] .theme-toggle .icon-sun,
+    body:not([data-theme]) [data-theme="light"] .theme-toggle .icon-moon {
+      display: inline-block;
+    }
+    /* When user explicitly picks dark via class */
+    [data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: inline-block; }
+
+    /* ---- Header / Nav ---- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .site-header {
+        background: rgba(11, 16, 33, 0.85);
+      }
+    }
+    [data-theme="dark"] .site-header { background: rgba(11, 16, 33, 0.85); }
+    [data-theme="light"] .site-header { background: rgba(255, 255, 255, 0.85); }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand:hover { color: var(--color-primary-hover); }
+
+    .nav-list {
+      display: none;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .nav-list { display: flex; }
+    }
+    .nav-list a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .nav-list a:hover,
+    .nav-list a.active {
+      border-bottom-color: var(--color-primary);
+    }
+    .nav-list a.active { color: var(--color-primary); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .menu-btn {
+      display: block;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+    @media (min-width: 768px) { .menu-btn { display: none; } }
+    .hamburger {
+      width: 24px; height: 2px;
+      background: var(--color-text);
+      position: relative;
+      transition: background var(--transition);
+    }
+    .hamburger::before, .hamburger::after {
+      content: ''; position: absolute;
+      left: 0; width: 100%; height: 2px;
+      background: var(--color-text);
+      transition: transform var(--transition);
+    }
+    .hamburger::before { top: -7px; }
+    .hamburger::after { top: 7px; }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--color-surface);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      padding: 4rem 1.5rem 2rem;
+      overflow-y: auto;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu ul { list-style: none; }
+    .mobile-menu li { margin: 1rem 0; }
+    .mobile-menu a {
+      font-size: var(--fs-lg);
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    /* ---- Layout ---- */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding-top: 4rem;
+    }
+    @media (min-width: 768px) {
+      .hero { grid-template-columns: 1fr 2fr; }
+    }
+    .profile-img {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 16px;
+      border: 3px solid #fff;
+      box-shadow: var(--color-shadow);
+      margin: 0 auto;
+      display: block;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 5vw, var(--fs-display)); margin-bottom: 0.5rem; }
+    .hero .role {
+      color: var(--color-primary);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .hero p { color: var(--color-text-muted); margin-bottom: 1.5rem; }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-links a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-size: 1.35rem;
+      transition: color var(--transition), transform var(--transition);
+      display: inline-flex;
+      align-items: center;
+    }
+    .social-links a:hover {
+      color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    /* ---- Sections ---- */
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: var(--fs-xl);
+      margin-bottom: 1.5rem;
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-border);
+      padding-bottom: 0.5rem;
+    }
+
+    .news-box {
+      background: var(--color-surface);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--color-shadow);
+    }
+    .news-box h3 {
+      color: var(--color-accent);
+      font-size: var(--fs-md);
+      margin-bottom: 0.5rem;
+      margin-top: 0;
+    }
+    .news-box ul { list-style: none; margin: 0; padding: 0; }
+    .news-box li {
+      margin: 0.4rem 0;
+      color: var(--color-text);
+    }
+
+    /* ---- Cards ---- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--color-shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+    .card h3 { margin-bottom: 0.5rem; font-size: var(--fs-md); color: var(--color-text); }
+    .card p { font-size: var(--fs-sm); color: var(--color-text-muted); margin-bottom: 1rem; }
+    .card .meta {
+      font-size: var(--fs-xs);
+      color: var(--color-text-muted);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .project-media {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--color-border);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Publication badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15em 0.5em;
+      border-radius: 4px;
+      background: rgba(0, 130, 240, 0.1);
+      color: var(--color-primary);
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-list li { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+    .pub-list li:last-child { border-bottom: none; margin-bottom: 0; }
+
+    /* ---- Footer ---- */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: var(--fs-xs);
+    }
+    footer a { color: var(--color-primary); text-decoration: none; }
+
+    /* ---- Reduced motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <i class="fa fa-graduation-cap"></i> André Mateus
+      </a>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="example-publications.html">Publications</a>
+        <a href="example-students.html">Students</a>
+        <a href="example-cv.html">CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+          <span class="icon-sun"><i class="fa fa-sun-o"></i></span>
+          <span class="icon-moon"><i class="fa fa-moon-o"></i></span>
+        </button>
+        <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" id="menu-btn">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <nav class="mobile-menu" id="mobile-menu" role="navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="example-publications.html">Publications</a></li>
+      <li><a href="example-students.html">Students</a></li>
+      <li><a href="example-cv.html">CV</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="container">
+    <section class="hero" id="home">
+      <img src="foto.jpg" alt="André Mateus" class="profile-img" loading="lazy">
+      <div>
+        <span class="role">Senior Researcher, Ericsson Research</span>
+        <h1>André Mateus</h1>
+        <p>Specializing in 3D computer vision, visual localization, and SLAM. My work combines methods development with collaborative research, supervision of early-career researchers, and development of reusable research tools.</p>
+        <div class="social-links">
+          <a href="mailto:andre.mateus@ericsson.com" aria-label="Email"><i class="fa fa-envelope"></i></a>
+          <a href="https://www.linkedin.com/in/andr%C3%A9-mateus-aab91461/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+          <a href="https://github.com/mateus03" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
+          <a href="https://www.youtube.com/channel/UCSoy92TCW4nRiin5oIzkGNg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa fa-youtube"></i></a>
+          <a href="https://www.researchgate.net/profile/Andre_Mateus2" target="_blank" rel="noopener" aria-label="ResearchGate"><i class="ai ai-researchgate ai-2x"></i></a>
+          <a href="https://scholar.google.com/citations?user=HyC8m88AAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar-square ai-2x"></i></a>
+          <a href="https://twitter.com/AndreGMateus" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>Latest News</h2>
+      <div class="news-box">
+        <h3>📄 Recent activity</h3>
+        <ul>
+          <li><strong>3D Vision (3DV)</strong> — Paper accepted</li>
+          <li><strong>ICCV 2025</strong> — Paper accepted</li>
+          <li><strong>CVPR 2025</strong> — Paper accepted</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="project-media">
+            <img src="paradigm.png" alt="ColabSfM: Collaborative Structure-from-Motion overview" class="project-img" loading="lazy">
+          </div>
+          <span class="badge">CVPR 2025</span>
+          <h3>ColabSfM: Collaborative SfM</h3>
+          <p class="meta">J. Edstedt, A. Mateus, A. Jaenal</p>
+          <p>Collaborative Structure-from-Motion by Point Cloud Registration.</p>
+          <a href="#" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-file-pdf-o"></i> arXiv · <i class="fa fa-github"></i> Code</a>
+        </article>
+        <article class="card">
+          <div class="project-media">
+            <img src="intro1.png" alt="Towards Visual Localization Interoperability preview" class="project-img" loading="lazy">
+          </div>
+          <span class="badge">ICCV 2025</span>
+          <h3>Towards Visual Localization Interoperability</h3>
+          <p class="meta">J. Araújo, A. Mateus, et al.</p>
+          <p>Cross-feature for collaborative visual localization and mapping.</p>
+          <a href="#" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-external-link"></i> Paper</a>
+        </article>
+        <article class="card">
+          <div class="project-media">
+            <img src="newFig1v3.png" alt="3D Registration with Line Intersections preview" class="project-img" loading="lazy">
+          </div>
+          <span class="badge">IJCV 2023</span>
+          <h3>3D Registration from Line Intersections</h3>
+          <p class="meta">A. Mateus, S. Ranade, S. Ramalingam, P. Miraldo</p>
+          <p>Fast and accurate 3D registration from line intersection constraints.</p>
+          <a href="#" style="color:var(--color-primary); text-decoration:none;"><i class="fa fa-link"></i> DOI · <i class="fa fa-github"></i> Code</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="students">
+      <h2>Supervised Students</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>David Nordström</h3>
+          <p class="meta">Intern · Chalmers · Co-supervised with Kunal Chelani</p>
+          <p>Latest intern</p>
+        </article>
+        <article class="card">
+          <h3>Johan Edstedt</h3>
+          <p class="meta">Intern · LiU · Co-supervised with Alberto Jaenal Gálvez</p>
+          <p>Former intern</p>
+        </article>
+      </div>
+      <p style="font-size:var(--fs-xs); color:var(--color-text-muted);">
+        Full list: <a href="example-students.html" style="color:var(--color-primary);"><i class="fa fa-users"></i> Students page</a>
+      </p>
+    </section>
+
+    <section id="cv">
+      <h2>Curriculum Vitae</h2>
+      <div class="card" style="max-width: 700px;">
+        <p>Download my full CV with detailed experience, education, grants, and selected publications.</p>
+        <a href="AMateus_CV.pdf" download style="display:inline-block; margin-top:1rem; background:var(--color-primary); color:#fff; padding:0.75rem 1.5rem; border-radius:var(--radius); text-decoration:none; font-weight:600;"><i class="fa fa-download"></i> Download CV (PDF)</a>
+        <p style="font-size:var(--fs-xs); color:var(--color-text-muted); margin-top:1rem;">Or view inline: <a href="example-cv.html" style="color:var(--color-primary);"><i class="fa fa-file-pdf-o"></i> cv.html</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© <span id="year"></span> André Mateus · <a href="example-students.html">Students</a> · <a href="example-publications.html">Publications</a></p>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      } else if (theme === 'light') {
+        html.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.removeAttribute('data-theme');
+        localStorage.removeItem('theme');
+      }
+    }
+
+    // Init from localStorage or system preference
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      if (current === 'dark') {
+        setTheme('light');
+      } else {
+        setTheme('dark');
+      }
+    });
+
+    // Mobile menu toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
