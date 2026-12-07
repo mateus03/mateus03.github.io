@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; script-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; frame-src https://www.youtube.com;">
   <title>André Mateus — CV</title>
   <meta name="description" content="Curriculum Vitae of André Mateus — Senior Researcher at Ericsson Research specializing in 3D computer vision, visual localization, and SLAM.">
   <meta name="author" content="André Gonçalves Mateus">
@@ -15,248 +16,9 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/academicons.min.css">
   <link rel="stylesheet" href="main.css">
-
-  <style>
-    :root {
-      --color-bg: #ffffff;
-      --color-surface: #f8fafc;
-      --color-text: #0f172a;
-      --color-text-muted: #64748b;
-      --color-primary: #0082f0;
-      --color-primary-hover: #0066c0;
-      --color-accent: #ff3232;
-      --color-border: #e2e8f0;
-      --color-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-
-      --color-bg-dark: #0b1021;
-      --color-surface-dark: #111827;
-      --color-text-dark: #f1f5f9;
-      --color-text-muted-dark: #94a3b8;
-      --color-border-dark: #334155;
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --radius: 12px;
-
-      --fs-xs: 0.875rem;
-      --fs-sm: 1rem;
-      --fs-md: 1.125rem;
-      --fs-lg: 1.5rem;
-      --fs-xl: 2rem;
-      --fs-display: 2.75rem;
-
-      --transition: 0.2s ease;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --color-bg: var(--color-bg-dark);
-        --color-surface: var(--color-surface-dark);
-        --color-text: var(--color-text-dark);
-        --color-text-muted: var(--color-text-muted-dark);
-        --color-border: var(--color-border-dark);
-      }
-    }
-
-    [data-theme="light"] {
-      --color-bg: #ffffff;
-      --color-surface: #f8fafc;
-      --color-text: #0f172a;
-      --color-text-muted: #64748b;
-      --color-border: #e2e8f0;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--color-bg);
-      color: var(--color-text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color var(--transition), color var(--transition);
-    }
-
-    a.skip-link {
-      position: absolute;
-      top: -100%;
-      left: 0.5rem;
-      background: var(--color-primary);
-      color: #fff;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius);
-      z-index: 10000;
-      transition: top var(--transition);
-    }
-    a.skip-link:focus { top: 0.5rem; }
-
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--color-border);
-      color: var(--color-text);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      transition: all var(--transition);
-      margin-left: auto;
-    }
-    .theme-toggle:hover {
-      background: var(--color-surface);
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-    }
-    .theme-toggle .icon-sun, .theme-toggle .icon-moon { display: none; }
-    [data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
-    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-    [data-theme="light"] .theme-toggle .icon-sun { display: none; }
-    [data-theme="light"] .theme-toggle .icon-moon { display: inline-block; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--color-border);
-    }
-    [data-theme="dark"] .site-header { background: rgba(11, 16, 33, 0.85); }
-    [data-theme="light"] .site-header { background: rgba(255, 255, 255, 0.85); }
-
-    .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0.75rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand {
-      font-size: var(--fs-lg);
-      font-weight: 700;
-      color: var(--color-primary);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .brand:hover { color: var(--color-primary-hover); }
-
-    .nav-list { display: none; list-style: none; gap: 1.5rem; align-items: center; }
-    @media (min-width: 768px) { .nav-list { display: flex; } }
-    .nav-list a {
-      color: var(--color-text);
-      text-decoration: none;
-      font-weight: 500;
-      padding: 0.5rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color var(--transition), color var(--transition);
-    }
-    .nav-list a:hover,
-    .nav-list a.active { border-bottom-color: var(--color-primary); }
-    .nav-list a.active { color: var(--color-primary); }
-
-    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
-
-    .menu-btn { display: block; background: none; border: none; cursor: pointer; padding: 0.4rem; }
-    @media (min-width: 768px) { .menu-btn { display: none; } }
-    .hamburger { width: 24px; height: 2px; background: var(--color-text); position: relative; transition: background var(--transition); }
-    .hamburger::before, .hamburger::after {
-      content: ''; position: absolute; left: 0; width: 100%; height: 2px; background: var(--color-text);
-      transition: transform var(--transition);
-    }
-    .hamburger::before { top: -7px; }
-    .hamburger::after { top: 7px; }
-
-    .mobile-menu {
-      position: fixed; inset: 0; background: var(--color-surface); z-index: 100;
-      transform: translateX(100%); transition: transform 0.3s ease; padding: 4rem 1.5rem 2rem; overflow-y: auto;
-    }
-    .mobile-menu.open { transform: translateX(0); }
-    .mobile-menu ul { list-style: none; }
-    .mobile-menu li { margin: 1rem 0; }
-    .mobile-menu a { font-size: var(--fs-lg); color: var(--color-text); text-decoration: none; }
-
-    .container { max-width: 850px; margin: 0 auto; padding: 1.5rem; }
-
-    .page-header {
-      display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem;
-      padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);
-    }
-    .page-header h1 { font-size: var(--fs-display); color: var(--color-text); }
-    .page-header .subtitle { color: var(--color-text-muted); font-size: var(--fs-sm); }
-
-    h2.section-title {
-      font-size: var(--fs-xl); margin: 2.5rem 0 1.5rem; color: var(--color-text);
-      border-bottom: 2px solid var(--color-border); padding-bottom: 0.5rem;
-    }
-
-    .cv-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--color-shadow);
-      margin-bottom: 2rem;
-    }
-
-    .cv-section { margin-bottom: 1.5rem; }
-    .cv-section h3 {
-      font-size: var(--fs-lg); color: var(--color-primary); margin-bottom: 0.75rem;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .cv-section h3 i { color: var(--color-accent); }
-
-    .cv-item { margin-bottom: 1rem; }
-    .cv-item:last-child { margin-bottom: 0; }
-    .cv-item .role { font-weight: 600; color: var(--color-text); }
-    .cv-item .org { color: var(--color-text-muted); font-size: var(--fs-sm); }
-    .cv-item .dates { color: var(--color-text-muted); font-size: var(--fs-xs); font-family: 'Source Code Pro', monospace; }
-    .cv-item ul { margin-top: 0.5rem; margin-left: 1.25rem; list-style: none; }
-    .cv-item ul li {
-      margin-bottom: 0.4rem; position: relative; padding-left: 1rem;
-    }
-    .cv-item ul li::before {
-      content: '•'; color: var(--color-primary); position: absolute; left: 0; font-weight: bold;
-    }
-
-    .download-btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--color-primary); color: #fff; padding: 0.85rem 1.75rem;
-      border-radius: var(--radius); text-decoration: none; font-weight: 600;
-      font-size: var(--fs-md); transition: background var(--transition), transform var(--transition);
-    }
-    .download-btn:hover { background: var(--color-primary-hover); transform: translateY(-2px); }
-
-    .scholar-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
-      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius);
-      padding: 0.5rem 1rem; font-size: var(--fs-sm); color: var(--color-text);
-      text-decoration: none;
-    }
-    .scholar-badge:hover { border-color: var(--color-primary); color: var(--color-primary); }
-
-    footer {
-      border-top: 1px solid var(--color-border); padding: 2rem 0; text-align: center;
-      color: var(--color-text-muted); font-size: var(--fs-xs); margin-top: 3rem;
-    }
-    footer a { color: var(--color-primary); text-decoration: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
 </head>
 <body>
 
@@ -264,48 +26,50 @@
 
   <header class="site-header" role="banner">
     <div class="header-inner">
-      <a href="example-modern.html" class="brand"><i class="fa fa-graduation-cap"></i> André Mateus</a>
+      <a href="index.html" class="brand"><i class="fa-solid fa-graduation-cap"></i> André Mateus</a>
 
       <nav class="nav-list" aria-label="Main navigation">
-        <a href="example-modern.html">Home</a>
-        <a href="example-publications.html">Publications</a>
-        <a href="example-students.html">Students</a>
-        <a href="example-cv.html" class="active">CV</a>
+        <a href="index.html">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="students.html">Students</a>
+        <a href="cv.html" class="active" aria-current="page">CV</a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
-          <span class="icon-sun"><i class="fa fa-sun-o"></i></span>
-          <span class="icon-moon"><i class="fa fa-moon-o"></i></span>
+        <button class="theme-toggle" aria-label="Toggle dark mode" id="theme-toggle" aria-pressed="false">
+          <span class="icon-sun" aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+          <span class="icon-moon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span>
         </button>
         <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" id="menu-btn">
-          <span class="hamburger"></span>
+          <span class="hamburger" aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <nav class="mobile-menu" id="mobile-menu" role="navigation">
+  <nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
     <ul>
-      <li><a href="example-modern.html">Home</a></li>
-      <li><a href="example-publications.html">Publications</a></li>
-      <li><a href="example-students.html">Students</a></li>
-      <li><a href="example-cv.html">CV</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="students.html">Students</a></li>
+      <li><a href="cv.html" aria-current="page">CV</a></li>
     </ul>
   </nav>
 
-  <main id="main" class="container">
+  <main id="main" class="container-narrow">
     <div class="page-header">
       <div>
         <h1>Curriculum Vitae</h1>
         <div class="subtitle">André Gonçalves Mateus — Senior Researcher, Ericsson Research</div>
       </div>
-      <a href="AMateus_CV.pdf" download class="download-btn">
-        <i class="fa fa-download"></i> Download CV (PDF)
-      </a>
-      <a href="https://scholar.google.com/citations?user=HyC8m88AAAAJ" target="_blank" rel="noopener" class="scholar-badge">
-        <i class="ai ai-google-scholar-square ai-2x"></i> View on Google Scholar
-      </a>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+        <a href="AMateus_CV.pdf" download class="download-btn">
+          <i class="fa-solid fa-download"></i> Download CV (PDF)
+        </a>
+        <a href="https://scholar.google.com/citations?user=HyC8m88AAAAJ" target="_blank" rel="noopener" class="scholar-badge">
+          <i class="ai ai-google-scholar-square ai-2x"></i> View on Google Scholar
+        </a>
+      </div>
     </div>
 
     <section class="cv-card">
@@ -322,7 +86,7 @@
       <h2 class="section-title">Experience</h2>
 
       <div class="cv-section">
-        <h3><i class="fa fa-briefcase"></i> Senior Researcher</h3>
+        <h3><i class="fa-solid fa-briefcase"></i> Senior Researcher</h3>
         <div class="cv-item">
           <div class="role">Ericsson Research, Stockholm</div>
           <div class="dates">2023 — present</div>
@@ -340,7 +104,7 @@
       </div>
 
       <div class="cv-section">
-        <h3><i class="fa fa-briefcase"></i> Experienced Researcher</h3>
+        <h3><i class="fa-solid fa-briefcase"></i> Experienced Researcher</h3>
         <div class="cv-item">
           <div class="role">Ericsson Research, Stockholm</div>
           <div class="dates">2021 — 2023</div>
@@ -353,7 +117,7 @@
       </div>
 
       <div class="cv-section">
-        <h3><i class="fa fa-university"></i> Research Assistant</h3>
+        <h3><i class="fa-solid fa-university"></i> Research Assistant</h3>
         <div class="cv-item">
           <div class="role">Institute of Systems and Robotics, Lisbon</div>
           <div class="dates">2015 — 2021</div>
@@ -482,50 +246,9 @@
   </main>
 
   <footer role="contentinfo">
-    <p>© <span id="year"></span> André Mateus · <a href="example-students.html">Students</a> · <a href="example-publications.html">Publications</a> · <a href="example-modern.html">Home</a></p>
+    <p>© <span id="year"></span> André Mateus · <a href="students.html">Students</a> · <a href="publications.html">Publications</a> · <a href="index.html">Home</a></p>
   </footer>
 
-  <script>
-    const themeBtn = document.getElementById('theme-toggle');
-    const html = document.documentElement;
-
-    function setTheme(theme) {
-      if (theme === 'dark') {
-        html.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      } else if (theme === 'light') {
-        html.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      } else {
-        html.removeAttribute('data-theme');
-        localStorage.removeItem('theme');
-      }
-    }
-
-    const saved = localStorage.getItem('theme');
-    if (saved) {
-      setTheme(saved);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setTheme('dark');
-    }
-
-    themeBtn.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      if (current === 'dark') {
-        setTheme('light');
-      } else {
-        setTheme('dark');
-      }
-    });
-
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    btn.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open);
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="main.js"></script>
 </body>
 </html>
